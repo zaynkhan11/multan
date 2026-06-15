@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travlers</title>
+    <link rel="stylesheet" href="CSS/index.css" />
+  </head>
+  <body>
+    <!-- 1 NAVBAR CODE  -->
+    <div class="navbar-container hidden">
+      <div class="nav-border-wrap">
+        <nav id="navbar">
+          <div class="brand">
+            <div class="logo">SM</div>
+            <span>Multan Xplore✈️</span>
+          </div>
+          <div class="nav-links">
+            <a href="#explore" class="active-explore">Explore</a>
+            <a href="restaurants.html">Restraunts</a>
+            <a href="hotels.html" class="hotels-link">Hotels</a>
+            <a href="market.html" class="hotels-link">Markets</a>
+            <a href="local-shops.html">Local-Shops</a>
+            <a href="#search">Search</a>
+          </div>
+          <div class="actions">
+            <button class="menu-btn" id="menuBtn">☰</button>
+            <button class="sign-btn">
+              <span class="icon"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="white"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+                </svg>
+              </span>
+              <span class="text">Sign In</span>
+            </button>
+          </div>
+          <div class="mobile-menu" id="mobileMenu">
+            <a href="#explore">Explore</a>
+            <a href="restaurants.html">Restraunts</a>
+            <a href="hotels.html" class="hotels-link">Hotels</a>
+            <a href="market.html" class="hotel-link">Market</a>
+            <a href="local-shops.html">Local-Shops</a>
+            <button>Get Started</button>
+          </div>
+        </nav>
+      </div>
+    </div>
+    <!-- 2 LOADING SCREEN -->
+    <div id="loader">
+      <div class="body">
+        <span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <div class="base">
+          <span></span>
+          <div class="face"></div>
+        </div>
+      </div>
+      <div class="longfazers">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <h1 id="loadH">Redirecting...</h1>
+    </div>
+    <!--3  Hero section code  -->
+    <div class="hero">
+      <div class="slider">
+        <video muted loop playsinline class="bg-video" id="bgVideo">
+          <source src="Assets/videos/webp1.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="overlay hidden"></div>
+
+      <div class="hero-heading hidden">
+        <div class="tagline">
+          <div class="tagline-line"></div>
+          <span class="tagline-text">CITY OF SAINTS &amp; HERITAGE</span>
+        </div>
+        <span class="heading-line explore">EXPLORE</span>
+        <span class="heading-line multan">MULTAN</span>
+        <span class="heading-line city">CITY</span>
+      </div>
+      <!-- 4 FORM Search CODE SECTIOn -->
+
+      <div class="search-box hidden">
+        <!-- Category -->
+        <div class="field">
+          <label>Explore</label>
+          <div class="custom-select" id="customCategory">
+            <div class="selected-option">
+              Hotels <span class="arrow">▾</span>
+            </div>
+            <div class="options-list">
+              <div class="option active" data-value="hotels">Hotels</div>
+              <div class="option" data-value="restaurants">Restaurants</div>
+              <div class="option" data-value="markets">Markets</div>
+              <div class="option" data-value="places">Local-Shops</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="field">
+          <label>Location</label>
+
+          <input
+            type="text"
+            placeholder="Search in Multan..."
+            class="location-input"
+          />
+        </div>
+
+        <!-- Date + Budget -->
+        <div class="row">
+          <div class="field">
+            <label>Date</label>
+            <input type="date" />
+          </div>
+          <div class="field">
+            <label>Budget</label>
+            <div class="custom-select" id="customBudget">
+              <div class="selected-option">
+                Low <span class="arrow">▾</span>
+              </div>
+              <div class="options-list">
+                <div class="option active" data-value="low">Low</div>
+                <div class="option" data-value="medium">Medium</div>
+                <div class="option" data-value="high">High</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rating + Type -->
+        <div class="row">
+          <div class="field">
+            <label>Rating</label>
+            <div class="custom-select" id="customRating">
+              <div class="selected-option">
+                3+ Stars <span class="arrow">▾</span>
+              </div>
+              <div class="options-list">
+                <div class="option active" data-value="3">3+ Stars</div>
+                <div class="option" data-value="4">4+ Stars</div>
+                <div class="option" data-value="5">5 Stars</div>
+              </div>
+            </div>
+          </div>
+          <div class="field lfield">
+            <label>Type</label>
+            <div id="typeOptions" class="type-options"></div>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <button class="ai-btn">✨ Smart Suggest</button>
+        <button class="main-btn">🔍 Explore Now</button>
+      </div>
+    </div>
+    <!-- 5 counter section -->
+    <section class="countersect">
+      <div class="counter">
+        <div class="cnum" data-target="20">0</div>
+        <div class="clabel">Hotels</div>
+      </div>
+      <div class="counter">
+        <div class="cnum" data-target="50">0</div>
+        <div class="clabel">Shrines</div>
+      </div>
+      <div class="counter">
+        <div class="cnum" data-target="80">0</div>
+        <div class="clabel">Restraunts</div>
+      </div>
+      <div class="counter">
+        <div class="cnum" data-target="5">0</div>
+        <div class="clabel">Markets</div>
+      </div>
+    </section>
+    <!-- 6 explore by cat section -->
+    <section class="exploreSect">
+      <div class="secondheader">
+        <p class="s2tag">Discover Multan</p>
+        <h2 class="s2title">Explore By<span> Category</span></h2>
+      </div>
+      <div class="cards-grid" role="list">
+        <a
+          href="/shrines"
+          class="card"
+          role="listitem"
+          aria-label="Explore Shrines and Heritage sites in Multan"
+        >
+          <div class="card-icon" aria-hidden="true">🕌</div>
+          <div class="card-info">
+            <h3 class="card-title">Shrines & Heritage</h3>
+            <p class="card-line">12 Historic Sites in Multan</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/hotels"
+          class="card"
+          role="listitem"
+          aria-label="Find Hotels and Stays in Multan"
+        >
+          <div class="card-icon" aria-hidden="true">🏨</div>
+          <div class="card-info">
+            <h3 class="card-title">Hotels & Stays</h3>
+            <p class="card-line">200+ Hotels in Multan</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/restaurants"
+          class="card"
+          role="listitem"
+          aria-label="Best Restaurants in Multan"
+        >
+          <div class="card-icon" aria-hidden="true">🍽️</div>
+          <div class="card-info">
+            <h3 class="card-title">Restaurants</h3>
+            <p class="card-line">80+ Restaurants in Multan</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/markets"
+          class="card"
+          role="listitem"
+          aria-label="Local Markets and Bazaars in Multan"
+        >
+          <div class="card-icon" aria-hidden="true">🛍️</div>
+          <div class="card-info">
+            <h3 class="card-title">Local Markets</h3>
+            <p class="card-line">30+ Bazaars in Multan</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/parks"
+          class="card"
+          role="listitem"
+          aria-label="Parks and Gardens in Multan"
+        >
+          <div class="card-icon" aria-hidden="true">🌿</div>
+          <div class="card-info">
+            <h3 class="card-title">Parks & Gardens</h3>
+            <p class="card-line">15+ Outdoor Spaces in Multan</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/handicrafts"
+          class="card"
+          role="listitem"
+          aria-label="Multan     Handicrafts and Blue Pottery"
+        >
+          <div class="card-icon" aria-hidden="true">🏺</div>
+          <div class="card-info">
+            <h3 class="card-title">Handicrafts</h3>
+            <p class="card-line">Blue Pottery & More in Multan</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+    <!-- 7 Feature section top rated places -->
+    <section class="feature-section" aria-label="Top Rated Places in MUltan">
+      <div class="secondheader">
+        <p class="s2tag">Top Rated</p>
+        <h2 class="s2title">Must Visit <span>Places</span></h2>
+      </div>
+
+      <div class="featureSec-start">
+        <!-- Left side main feature  -->
+        <div class="leftside-feature">
+          <img
+            src="Assets/images/img1.webp"
+            alt="Shah Rukn-e-Alam Darbar — Historic Shrine in Multan Pakistan"
+            class="feature-main-img"
+            width="500"
+            height="300"
+            loading="eager"
+          />
+          <div class="fbadge">⭐ #1 in Multan</div>
+          <h3 class="feature-title">Shah Rukn-e-Alam <span>Darbar</span></h3>
+          <p class="fdiscription">
+            One of the most magnificent examples of Tughlaq architecture in the
+            world. A must-visit shrine in the heart of Multan — the City of
+            Saints.
+          </p>
+          <div class="feature-tags" aria-label="Place tags">
+            <span class="fec-tag">Heritage</span>
+            <span class="fec-tag">Free Entry</span>
+            <span class="fec-tag">Open 24/7</span>
+            <span class="fec-tag">Multan</span>
+          </div>
+          <div class="feacture-metadata">
+            <span class="feature-rating" aria-label="Rating 5 out of 5"
+              >★★★★★</span
+            >
+            <span class="feature-reviews">2.4k Reviews</span>
+          </div>
+          <a
+            href="/shrines/shah-rukn-e-alam"
+            class="feature-btn"
+            aria-label="View details of Shah Rukn-e-Alam Darbar Multan"
+          >
+            View Details →
+          </a>
+        </div>
+        <!-- Right side mini cards -->
+        <div class="features-cards-grid">
+          <a
+            href="/shrines/shah-shams"
+            class="feature-mini-card"
+            role="listitem"
+            aria-label="Shah Shams Tabrez Shrine Multan"
+          >
+            <div class="mini-img">
+              <img
+                src="Assets/images/img1.webp"
+                alt="Shah Shams Tabrez Shrine Multan"
+                width="50"
+                height="50"
+                loading="lazy"
+              />
+            </div>
+            <div class="mini-cards-info">
+              <h4 class="mini-title">Shah Shams Tabrez</h4>
+              <p class="mini-discription">Historic Shrine · Multan</p>
+            </div>
+            <div class="mini-rating" aria-label="5 Stares">★★★★★</div>
+            <span class="minicard-arrow" aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/hotels/ramada"
+            class="feature-mini-card"
+            role="listitem"
+            aria-label="Ramada Hotel Multan 5 Star"
+          >
+            <div class="mini-img">
+              <img
+                src="Assets/images/img1.webp"
+                alt="Ramada Hotel Multan 5 Star"
+                width="50"
+                height="50"
+                loading="lazy"
+              />
+            </div>
+            <div class="mini-cards-info">
+              <h4 class="mini-title">Ramada Hotel</h4>
+              <p class="mini-discription">5 Star Stay · Multan</p>
+            </div>
+            <div class="mini-rating" aria-label="5 Stares">★★★★★</div>
+            <span class="minicard-arrow" aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/food/sohan-halwa"
+            class="feature-mini-card"
+            role="listitem"
+            aria-label="Sohan Halwa Famous Sweet Multan"
+          >
+            <div class="mini-img">
+              <img
+                src="Assets/images/img1.webp"
+                alt="Multan Famous Sohan Halwa Sweet"
+                width="50"
+                height="50"
+                loading="lazy"
+              />
+            </div>
+            <div class="mini-cards-info">
+              <h4 class="mini-title">Sohan Halwa</h4>
+              <p class="mini-discription">Famous Sweet · Multan</p>
+            </div>
+            <div class="mini-rating" aria-label="5 Stares">★★★★★</div>
+            <span class="minicard-arrow" aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/markets/hussain-agahi"
+            class="feature-mini-card"
+            role="listitem"
+            aria-label="Hussain Agahi Main Bazaar Multan"
+          >
+            <div class="mini-img">
+              <img
+                src="Assets/images/img1.webp"
+                alt="Hussain Agahi Main Bazaar Multan"
+                width="50"
+                height="50"
+                loading="lazy"
+              />
+            </div>
+            <div class="mini-cards-info">
+              <h4 class="mini-title">Hussain Agahi</h4>
+              <p class="mini-discription">Main Bazaar · Multan</p>
+            </div>
+            <div class="mini-rating" aria-label="5 Stares">★★★★★</div>
+            <span class="minicard-arrow" aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/handicrafts/blue-pottery"
+            class="feature-mini-card"
+            role="listitem"
+            aria-label="Multan Blue Pottery Handicrafts"
+          >
+            <div class="mini-img">
+              <img
+                src="Assets/images/img1.webp"
+                alt="Multan Blue Pottery Handicrafts"
+                width="50"
+                height="50"
+                loading="lazy"
+              />
+            </div>
+            <div class="mini-cards-info">
+              <h4 class="mini-title">Blue Pottery</h4>
+              <p class="mini-discription">Handicrafts · Multan</p>
+            </div>
+            <div class="mini-rating" aria-label="5 Stares">★★★★★</div>
+            <span class="minicard-arrow" aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/places/qila-kohna"
+            class="feature-mini-card"
+            role="listitem"
+            aria-label="Qila Kohna Historic Fort Multan"
+          >
+            <div class="mini-img">
+              <img
+                src="Assets/images/img1.webp"
+                alt="Qila Kohna Historic Fort Multan"
+                width="50"
+                height="50"
+                loading="lazy"
+              />
+            </div>
+            <div class="mini-cards-info">
+              <h4 class="mini-title">Qila Kohna</h4>
+              <p class="mini-discription">Historic Fort · Multan</p>
+            </div>
+            <div class="mini-rating" aria-label="5 Stares">★★★★★</div>
+            <span class="minicard-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!--8 top atraction section  -->
+    <section class="Top-Attractions" aria-label="Top Attractions in Multan">
+      <div class="secondheader">
+        <p class="s2tag">Must Visit</p>
+        <h2 class="s2title">Top <span>Attractions</span></h2>
+      </div>
+      <div class="Attraction-grid">
+        <!-- LARGE SLIDE SECTION -->
+        <div
+          class="large-card"
+          id="large-carde"
+          aria-live="polite"
+          aria-label="Featured attraction slider"
+        >
+          <!-- slide 1 -->
+          <div
+            class="slide s1 active"
+            aria-label="Shah Rukn-e-Alam Darbar"
+            role="group"
+            data-index="0"
+          >
+            <img
+              src="Assets/images/img1.webp"
+              alt="Shah Rukn-e-Alam Darbar Multan"
+              class="slide-img"
+              loading="eager"
+              width="700"
+              height="440"
+            />
+            <div class="slide-decor" aria-hidden="true">🕌</div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="slide-Badge">⭐ #1 IN MULTAN</span>
+              <p class="slide-num">01 / 05</p>
+              <h3 class="slide-heading">Shah Rukn-e-Alam Darbar</h3>
+              <p class="slide-description">
+                Magnificent Tughlaq architecture — the crown jewel of Multan's
+                heritage.
+              </p>
+              <div class="slide-rating" aria-label="5 stars">★★★★★</div>
+              <a
+                href="/shrines/shah-rukn-e-alam"
+                class="slide-btn"
+                aria-label="Explore Shah Rukn-e-Alam Darbar"
+                >Explore Now →</a
+              >
+            </div>
+          </div>
+          <!-- slide 2 -->
+          <div
+            class="slide s2"
+            aria-label="Shah Shams Tabrez Shrine"
+            role="group"
+            data-index="1"
+          >
+            <img
+              src="Assets/images/img2.webp"
+              alt="Shah Rukn-e-Alam Darbar Multan"
+              class="slide-img"
+              loading="eager"
+              width="700"
+              height="440"
+            />
+            <div class="slide-decor" aria-hidden="true">🏛️</div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="slide-Badge">HERITAGE</span>
+              <p class="slide-num">02 / 05</p>
+              <h3 class="slide-heading">Shah Shams Tabrez</h3>
+              <p class="slide-description">
+                One of Multan's most revered shrines with stunning blue
+                tilework.
+              </p>
+              <div class="slide-rating" aria-label="5 stars">★★★★★</div>
+              <a
+                href="/shrines/shah-shams-tabrez"
+                class="slide-btn"
+                aria-label="Explore Shah Shams Tabrez Shrine"
+                >Explore Now →</a
+              >
+            </div>
+          </div>
+          <!-- slide 3 -->
+          <div
+            class="slide s3"
+            aria-label="Hussain Agahi Bazaar Multan"
+            role="group"
+            data-index="2"
+          >
+            <img
+              src="Assets/images/img3.webp"
+              alt="Shah Rukn-e-Alam Darbar Multan"
+              class="slide-img"
+              loading="eager"
+              width="700"
+              height="440"
+            />
+            <div class="slide-decor" aria-hidden="true">🛍️</div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="slide-Badge">BAZAAR</span>
+              <p class="slide-num">03 / 05</p>
+              <h3 class="slide-heading">Hussain Agahi Bazar</h3>
+              <p class="slide-description">
+                Multan's most vibrant marketplace with centuries of trading
+                history.
+              </p>
+              <div class="slide-rating" aria-label="4 stars">★★★★☆</div>
+              <a
+                href="/markets/hussain-agahi"
+                class="slide-btn"
+                aria-label="Explore Hussain Agahi Bazaar"
+                >Explore Now →</a
+              >
+            </div>
+          </div>
+          <!-- slide 4 -->
+          <div
+            class="slide s4"
+            aria-label="Blue Pottery Center Multan"
+            role="group"
+            data-index="3"
+          >
+            <img
+              src="Assets/images/img4.webp"
+              alt="Shah Rukn-e-Alam Darbar Multan"
+              class="slide-img"
+              loading="eager"
+              width="700"
+              height="440"
+            />
+            <div class="slide-decor" aria-hidden="true">🏺</div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="slide-Badge">CRAFT</span>
+              <p class="slide-num">04 / 05</p>
+              <h3 class="slide-heading">Blue Pottery Center</h3>
+              <p class="slide-description">
+                World-famous Multani blue pottery — unique art passed through
+                generations.
+              </p>
+              <div class="slide-rating" aria-label="5 stars">★★★★★</div>
+              <a
+                href="/handicrafts/blue-pottery"
+                class="slide-btn"
+                aria-label="Explore Blue Pottery Center Multan"
+                >Explore Now →</a
+              >
+            </div>
+          </div>
+          <!-- slide 5 -->
+          <div
+            class="slide s5"
+            aria-label="Sohan Halwa Multan Famous Sweet"
+            role="group"
+            data-index="4"
+          >
+            <img
+              src="Assets/images/img3.webp"
+              alt="Shah Rukn-e-Alam Darbar Multan"
+              class="slide-img"
+              loading="eager"
+              width="700"
+              height="440"
+            />
+            <div class="slide-decor" aria-hidden="true">🍯</div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="slide-Badge">FOOD</span>
+              <p class="slide-num">05 / 05</p>
+              <h3 class="slide-heading">Sohan Halwa</h3>
+              <p class="slide-description">
+                Multan's legendary sweet — a delicacy loved across Pakistan for
+                centuries.
+              </p>
+              <div class="slide-rating" aria-label="4 stars">★★★★☆</div>
+              <a
+                href="food/sohan-halwa"
+                class="slide-btn"
+                aria-label="Explore Sohan Halwa Multan"
+                >Explore Now →</a
+              >
+            </div>
+          </div>
+          <!-- Dots on slides -->
+          <div class="slides-dot" role="tablist" aria-label="Slide navigation">
+            <button
+              class="sdot active"
+              role="tab"
+              data-dot="0"
+              aria-selected="true"
+              aria-label="Slide 1"
+            ></button>
+            <button
+              class="sdot"
+              role="tab"
+              data-dot="1"
+              aria-selected="false"
+              aria-label="Slide 2"
+            ></button>
+            <button
+              class="sdot"
+              role="tab"
+              data-dot="2"
+              aria-selected="false"
+              aria-label="Slide 3"
+            ></button>
+            <button
+              class="sdot"
+              role="tab"
+              data-dot="3"
+              aria-selected="false"
+              aria-label="Slide 4"
+            ></button>
+            <button
+              class="sdot"
+              role="tab"
+              data-dot="4"
+              aria-selected="false"
+              aria-label="Slide 5"
+            ></button>
+          </div>
+          <!-- Progress bar on slides -->
+          <div
+            class="progressbar"
+            id="progressbar"
+            role="progressbar"
+            aria-label="Slide progress"
+          ></div>
+        </div>
+        <!-- SMALLL SLIDE card SECTION -->
+        <a
+          href="/shrines/shah-rukn-e-alam"
+          class="small-card sm1 is-active"
+          data-card="0"
+          aria-label="Shah Rukn-e-Alam Shrine Multan"
+        >
+          <img
+            src="Assets/images/img1.webp"
+            alt="Shah Rukn-e-Alam Shrine Multan"
+            class="smallcard-img"
+            loading="lazy"
+            width="265"
+            height="220"
+          />
+          <div class="small-active-card-highlight" aria-hidden="true"></div>
+          <div class="smallcard-decor" aria-hidden="true">🕌</div>
+          <div class="smallcard-overlay"></div>
+          <div class="smallcard-content">
+            <span class="smallcard-Badge">SHRINE</span>
+            <h4 class="smallcard-heading">Shah Rukn-e-Alam</h4>
+            <p class="smallcard-description">Tughlaq Architecture</p>
+            <div class="smallcard-rating" aria-label="5 stars">★★★★★</div>
+          </div>
+        </a>
+        <a
+          href="/shrines/shah-shams-tabrez"
+          class="small-card sm2"
+          data-card="1"
+          aria-label="Shah Shams Tabrez Shrine Multan"
+        >
+          <img
+            src="Assets/images/img2.webp"
+            alt="Shah Rukn-e-Alam Shrine Multan"
+            class="smallcard-img"
+            loading="lazy"
+            width="265"
+            height="220"
+          />
+          <div class="small-active-card-highlight" aria-hidden="true"></div>
+          <div class="smallcard-decor" aria-hidden="true">🏛️</div>
+          <div class="smallcard-overlay"></div>
+          <div class="smallcard-content">
+            <span class="smallcard-Badge">HERITAGE</span>
+            <h4 class="smallcard-heading">Shah Shams Tabrez</h4>
+            <p class="smallcard-description">Historic Shrine</p>
+            <div class="smallcard-rating" aria-label="5 stars">★★★★★</div>
+          </div>
+        </a>
+        <a
+          href="/markets/hussain-agahi"
+          class="small-card sm3"
+          data-card="2"
+          aria-label="Hussain Agahi Bazaar Multan"
+        >
+          <img
+            src="Assets/images/img3.webp"
+            alt="Shah Rukn-e-Alam Shrine Multan"
+            class="smallcard-img"
+            loading="lazy"
+            width="265"
+            height="220"
+          />
+          <div class="small-active-card-highlight" aria-hidden="true"></div>
+          <div class="smallcard-decor" aria-hidden="true">🛍️</div>
+          <div class="smallcard-overlay"></div>
+          <div class="smallcard-content">
+            <span class="smallcard-Badge">BAZAAR</span>
+            <h4 class="smallcard-heading">Hussain Agahi</h4>
+            <p class="smallcard-description">Main Market · Multan</p>
+            <div class="smallcard-rating" aria-label="4 stars">★★★★☆</div>
+          </div>
+        </a>
+        <a
+          href="/handicrafts/blue-pottery"
+          class="small-card sm4"
+          data-card="3"
+          aria-label="Blue Pottery Multan Handicrafts"
+        >
+          <img
+            src="Assets/images/img4.webp"
+            alt="Shah Rukn-e-Alam Shrine Multan"
+            class="smallcard-img"
+            loading="lazy"
+            width="265"
+            height="220"
+          />
+          <div class="small-active-card-highlight" aria-hidden="true"></div>
+          <div class="smallcard-decor" aria-hidden="true">🏺</div>
+          <div class="smallcard-overlay"></div>
+          <div class="smallcard-content">
+            <span class="smallcard-Badge">CRAFT</span>
+            <h4 class="smallcard-heading">Blue Pottery</h4>
+            <p class="smallcard-description">Multan Handicrafts</p>
+            <div class="smallcard-rating" aria-label="5 stars">★★★★★</div>
+          </div>
+        </a>
+      </div>
+    </section>
+    <!-- 9 smart suggestion plan trip section -->
+    <section
+      class="trip-planner-section"
+      aria-label="AI Smart Suggest Multan Tourism"
+    >
+      <div class="planner-section-start">
+        <!-- left side -->
+        <div class="ai-left-banner">
+          <p class="ai-banner-tag">AI POWERED</p>
+          <h2 class="ai-banner-title">
+            Plan Your Perfect<br /><span>Multan Trip</span>
+          </h2>
+          <p class="ai-banner-discription">
+            Our AI analyzes thousands of reviews, prices, and preferences to
+            create your perfect itinerary in seconds.
+          </p>
+
+          <div class="ai-btns-and-tourist-wrap">
+            <div class="ai-banner-btns">
+              <a
+                href="#chatbot"
+                class="ai-primary-btn"
+                aria-label="Open AI Smart Suggest"
+                >Smart Suggest</a
+              >
+              <a href="#about" class="ai-secondary-btn" aria-label="Learn more"
+                >Learn More</a
+              >
+            </div>
+            <!-- Tourist character -->
+            <div class="tourist-wrap">
+              <div class="tourist">
+                <div class="tourist-body">
+                  <!-- Head + Hat -->
+                  <div class="tourist-head">
+                    <div class="tourist-hat"></div>
+                    <div class="tourist-eyes">
+                      <div class="tourist-eye-left"></div>
+                      <div class="tourist-eye-right"></div>
+                    </div>
+                    <div class="tourist-smile"></div>
+                  </div>
+                  <!-- tummy+ Arms -->
+                  <div class="tourist-tummy">
+                    <div class="tourist-arm-up"></div>
+                    <div class="tourist-arm-down"></div>
+                  </div>
+                  <div class="tourist-legs">
+                    <div class="tourist-leg-left"></div>
+                    <div class="tourist-leg-right"></div>
+                  </div>
+                </div>
+                <div class="tourist-suitecase"></div>
+                <div class="tourist-arrow">←</div>
+                <div class="tourist-shadow"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Robot -->
+        <div class="robot-wrap" aria-hidden="true">
+          <div class="ai-robot">
+            <div class="robot-head">
+              <div class="robot-antenna">
+                <div class="robot-antenna-ball"></div>
+              </div>
+              <div class="robot-eyes">
+                <div class="robot-eye">
+                  <div class="robot-eye-pupil"></div>
+                </div>
+                <div class="robot-eye">
+                  <div class="robot-eye-pupil"></div>
+                </div>
+              </div>
+              <div class="robot-mouth"></div>
+            </div>
+            <div class="robot-body">
+              <div class="robot-screen">
+                <div class="robot-screen-lines"></div>
+                <div class="robot-screen-lines-shortline"></div>
+                <div class="robot-screen-lines"></div>
+                <div class="robot-screen-lines-shortline"></div>
+                <div class="robot-screen-lines"></div>
+              </div>
+              <div class="robot-arms">
+                <div class="robot-arm left-arm-ai">
+                  <div class="robot-hand"></div>
+                </div>
+                <div class="robot-arm right-arm-ai">
+                  <div class="robot-hand"></div>
+                </div>
+              </div>
+            </div>
+            <div class="robot-legs">
+              <div class="robot-leg left-leg"></div>
+              <div class="robot-leg right-leg"></div>
+            </div>
+            <div class="robot-glow-shadow"></div>
+          </div>
+        </div>
+        <!-- counters -->
+        <div class="ai-counters-grid">
+          <div class="ai-banner-counter">
+            <div class="cnum" data-target="20">0</div>
+            <div class="clabel">Hotels</div>
+          </div>
+          <div class="ai-banner-counter">
+            <div class="cnum" data-target="50">0</div>
+            <div class="clabel">Shrines</div>
+          </div>
+          <div class="ai-banner-counter">
+            <div class="cnum" data-target="80">0</div>
+            <div class="clabel">Restraunts</div>
+          </div>
+          <div class="ai-banner-counter">
+            <div class="cnum" data-target="5">0</div>
+            <div class="clabel">Markets</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="section-seperator"></div>
+    <!-- 10 testimonial section -->
+    <section class="testimonial-section" aria-label="">
+      <div class="secondheader">
+        <p class="s2tag">Testimonials</p>
+        <h2 class="s2title">What <span>Visitors</span> Say</h2>
+      </div>
+      <div
+        class="overall-testimonials"
+        aria-label="Overall rating 4.9 out of 5"
+      >
+        <div class="overall-testimonials-stars">★★★★★</div>
+        <div class="overall-testimonials-text">
+          4.9 out of 5 — Based on 2,400+ Reviews
+        </div>
+      </div>
+      <!-- slider -->
+      <div class="slider-wrap" role="region" aria-label="Testimonials slider">
+        <div class="slider-track" id="testimonialTrack">
+          <article
+            class="testimonial-card"
+            itemscope
+            itemtype="https://schema.org/Review"
+          >
+            <div class="testimonial-quot" aria-hidden="true">"</div>
+            <div
+              class="testimonial-stars"
+              itemscope
+              itemtype="https://schema.org/Review"
+              aria-label="5 stars rating"
+              itemprop="reviewRating"
+            >
+              <meta itemprop="ratingValue" content="5" />★★★★★
+            </div>
+            <div class="testimonial-text" itemprop="reviewBody">
+              Multan is absolutely breathtaking. The shrines are world class and
+              the food is beyond amazing. Must visit city of Pakistan!
+            </div>
+            <div class="divider-line"></div>
+            <div class="testimonial-users-info">
+              <div class="testimonial-name-logo lg1" aria-hidden="true">AK</div>
+              <div
+                class="user-info"
+                itemprop="author"
+                itemscope
+                itemtype="https://schema.org/Person"
+              >
+                <div class="user-name" itemprop="name">Ahmed Khan</div>
+                <div class="user-city">Lahore, Pakistan</div>
+              </div>
+              <span class="user-badge" aria-label="Verified review"
+                >✓ Verified</span
+              >
+            </div>
+          </article>
+
+          <article
+            class="testimonial-card"
+            itemscope
+            itemtype="https://schema.org/Review"
+          >
+            <div class="testimonial-quot" aria-hidden="true">"</div>
+            <div
+              class="testimonial-stars"
+              itemscope
+              itemtype="https://schema.org/Review"
+              aria-label="5 stars rating"
+              itemprop="reviewRating"
+            >
+              <meta itemprop="ratingValue" content="5" />★★★★★
+            </div>
+            <div class="testimonial-text" itemprop="reviewBody">
+              Shah Rukn-e-Alam darbar is a must visit. The Tughlaq architecture
+              is simply magnificent and timeless beauty.
+            </div>
+            <div class="divider-line"></div>
+            <div class="testimonial-users-info">
+              <div class="testimonial-name-logo lg2" aria-hidden="true">HK</div>
+              <div
+                class="user-info"
+                itemprop="author"
+                itemscope
+                itemtype="https://schema.org/Person"
+              >
+                <div class="user-name" itemprop="name">Hassan Khan</div>
+                <div class="user-city">Lahore, Pakistan</div>
+              </div>
+              <span class="user-badge" aria-label="Verified review"
+                >✓ Verified</span
+              >
+            </div>
+          </article>
+
+          <article
+            class="testimonial-card"
+            itemscope
+            itemtype="https://schema.org/Review"
+          >
+            <div class="testimonial-quot" aria-hidden="true">"</div>
+            <div
+              class="testimonial-stars"
+              itemscope
+              itemtype="https://schema.org/Review"
+              aria-label="5 stars rating"
+              itemprop="reviewRating"
+            >
+              <meta itemprop="ratingValue" content="4" />★★★★
+            </div>
+            <div class="testimonial-text" itemprop="reviewBody">
+              The blue pottery and handicrafts are world class. This website
+              made planning my Multan trip so easy and smooth!
+            </div>
+            <div class="divider-line"></div>
+            <div class="testimonial-users-info">
+              <div class="testimonial-name-logo lg3" aria-hidden="true">ZK</div>
+              <div
+                class="user-info"
+                itemprop="author"
+                itemscope
+                itemtype="https://schema.org/Person"
+              >
+                <div class="user-name" itemprop="name">Zayn khan</div>
+                <div class="user-city">Multan, Pakistan</div>
+              </div>
+              <span class="user-badge" aria-label="Verified review"
+                >✓ Verified</span
+              >
+            </div>
+          </article>
+
+          <article
+            class="testimonial-card"
+            itemscope
+            itemtype="https://schema.org/Review"
+          >
+            <div class="testimonial-quot" aria-hidden="true">"</div>
+            <div
+              class="testimonial-stars"
+              itemscope
+              itemtype="https://schema.org/Review"
+              aria-label="5 stars rating"
+              itemprop="reviewRating"
+            >
+              <meta itemprop="ratingValue" content="5" />★★★★★
+            </div>
+            <div class="testimonial-text" itemprop="reviewBody">
+              Sohan Halwa aur Multan ki chai ka koi jawab nahi. Yeh website ne
+              mujhe sab kuch asaan kar diya. Bohat acha platform hai!
+            </div>
+            <div class="divider-line"></div>
+            <div class="testimonial-users-info">
+              <div class="testimonial-name-logo lg4" aria-hidden="true">MS</div>
+              <div
+                class="user-info"
+                itemprop="author"
+                itemscope
+                itemtype="https://schema.org/Person"
+              >
+                <div class="user-name" itemprop="name">M.Ismail</div>
+                <div class="user-city">Karachi, Pakistan</div>
+              </div>
+              <span class="user-badge" aria-label="Verified review"
+                >✓ Verified</span
+              >
+            </div>
+          </article>
+
+          <article
+            class="testimonial-card"
+            itemscope
+            itemtype="https://schema.org/Review"
+          >
+            <div class="testimonial-quot" aria-hidden="true">"</div>
+            <div
+              class="testimonial-stars"
+              itemscope
+              itemtype="https://schema.org/Review"
+              aria-label="5 stars rating"
+              itemprop="reviewRating"
+            >
+              <meta itemprop="ratingValue" content="5" />★★★★★
+            </div>
+            <div class="testimonial-text" itemprop="reviewBody">
+              Hussain Agahi bazar mein shopping ka experience amazing tha.
+              Multan Xplore ne sab kuch perfectly guide kiya!
+            </div>
+            <div class="divider-line"></div>
+            <div class="testimonial-users-info">
+              <div class="testimonial-name-logo lg5" aria-hidden="true">ZA</div>
+              <div
+                class="user-info"
+                itemprop="author"
+                itemscope
+                itemtype="https://schema.org/Person"
+              >
+                <div class="user-name" itemprop="name">Zainab Azhar</div>
+                <div class="user-city">Multan, Pakistan</div>
+              </div>
+              <span class="user-badge" aria-label="Verified review"
+                >✓ Verified</span
+              >
+            </div>
+          </article>
+
+          <article
+            class="testimonial-card"
+            itemscope
+            itemtype="https://schema.org/Review"
+          >
+            <div class="testimonial-quot" aria-hidden="true">"</div>
+            <div
+              class="testimonial-stars"
+              itemscope
+              itemtype="https://schema.org/Review"
+              aria-label="5 stars rating"
+              itemprop="reviewRating"
+            >
+              <meta itemprop="ratingValue" content="5" />★★★★★
+            </div>
+            <div class="testimonial-text" itemprop="reviewBody">
+              Best tourism website for Multan. The AI suggestions were spot on
+              and helped us plan a perfect family trip!
+            </div>
+            <div class="divider-line"></div>
+            <div class="testimonial-users-info">
+              <div class="testimonial-name-logo lg6" aria-hidden="true">NQ</div>
+              <div
+                class="user-info"
+                itemprop="author"
+                itemscope
+                itemtype="https://schema.org/Person"
+              >
+                <div class="user-name" itemprop="name">Nadia Qureshi</div>
+                <div class="user-city">Islamabad, Pakistan</div>
+              </div>
+              <span class="user-badge" aria-label="Verified review"
+                >✓ Verified</span
+              >
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 Footer -->
+    <footer class="footer" aria-label="Multan Xplore Footer">
+      <!-- backkground elemnts -->
+      <div class="footer-bg-lines" aria-hidden="true"></div>
+      <div class="footer-glow" aria-hidden="true"></div>
+      <!-- newsletter -->
+      <div class="footer-newsletter">
+        <div class="newsletter-start">
+          <div class="nl-left-side">
+            <p class="nl-tag">✈️ Newsletter</p>
+            <h3 class="nl-title">
+              Explore Multan<br /><span>Like Never Before</span>
+            </h3>
+            <p class="nl-description">
+              Get curated travel guides, hidden gems and exclusive deals
+              straight to your inbox every week.
+            </p>
+          </div>
+          <div
+            class="nl-right-side"
+            role="form"
+            aria-label="Newsletter subscription form"
+          >
+            <input
+              type="email"
+              class="nl-input"
+              id="nlinput"
+              placeholder="Your email address..."
+              aria-label="Email address for newsletter subscription"
+            />
+            <button
+              class="nl-btn"
+              id="nlbtn"
+              aria-label="Subscribe to Multan Xplore newsletter"
+            >
+              Subscribe & Explore →
+            </button>
+            <p class="nl-note" aria-hidden="true">
+              🔒 No spam. Unsubscribe anytime. 2,400+ subscribers
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- main footer grid-->
+      <div class="footer-main" role="contentinfo">
+        <div class="footer-brand-coloumn">
+          <div class="footer-logo-wrap">
+            <div class="footer-logo" aria-hidden="true">SM</div>
+            <div>
+              <div class="footer-name">Multan Xplore</div>
+              <div class="footer-tagline">CITY OF SAINTS & HERITAGE</div>
+            </div>
+          </div>
+          <p class="footer-description">
+            Your ultimate AI-powered guide to Multan. Discover shrines, hotels,
+            restaurants and hidden gems of the City of Saints.
+          </p>
+          <div class="footer-rating" aria-label="Overall rating 4.9 out of 5">
+            <span class="footer-rating-stars" aria-hidden="true">★★★★★</span>
+            <span class="footer-rating-text"
+              ><b>4.9/5</b> — 2,400+ Reviews</span
+            >
+          </div>
+          <div class="footer-social-icons" aria-label="Social media links">
+            <a
+              href="https://facebook.com/multanxplore"
+              class="footer-social"
+              aria-label="Follow on Facebook"
+              target="_blank"
+              rel="noopener noreferrer"
+              >f</a
+            >
+            <a
+              href="https://instagram.com/multanxplore"
+              class="footer-social"
+              aria-label="Follow on Instagram"
+              target="_blank"
+              rel="noopener noreferrer"
+              >ig</a
+            >
+            <a
+              href="https://youtube.com/multanxplore"
+              class="footer-social"
+              aria-label="Subscribe on YouTube"
+              target="_blank"
+              rel="noopener noreferrer"
+              >yt</a
+            >
+            <a
+              href="https://twitter.com/multanxplore"
+              class="footer-social"
+              aria-label="Follow on Twitter"
+              target="_blank"
+              rel="noopener noreferrer"
+              >tw</a
+            >
+            <a
+              href="https://linkedin.com/company/multanxplore"
+              class="footer-social"
+              aria-label="Connect on LinkedIn"
+              target="_blank"
+              rel="noopener noreferrer"
+              >in</a
+            >
+          </div>
+        </div>
+        <!-- explore colomn -->
+        <div class="footer-coloumn" aria-label="Explore Multan">
+          <p class="footer-coloumn-heading">Exple</p>
+          <a href="/shrines" class="pages-link"
+            ><span aria-hidden="true">›</span>Shrines & Heritage</a
+          >
+          <a href="/hotels" class="pages-link"
+            ><span aria-hidden="true">›</span>Hotels & Stays</a
+          >
+          <a href="/restaurants" class="pages-link"
+            ><span aria-hidden="true">›</span>Restaurants</a
+          >
+          <a href="/markets" class="pages-link"
+            ><span aria-hidden="true">›</span>Local Markets</a
+          >
+          <a href="/handicrafts" class="pages-link"
+            ><span aria-hidden="true">›</span>Handicrafts</a
+          >
+          <a href="/parks" class="pages-link"
+            ><span aria-hidden="true">›</span>Parks & Gardens</a
+          >
+          <a href="/events" class="pages-link"
+            ><span aria-hidden="true">›</span>Events</a
+          >
+        </div>
+        <!-- About coloum -->
+        <div class="footer-coloumn" aria-label="Explore Multan">
+          <p class="footer-coloumn-heading">About</p>
+          <a href="/about" class="pages-link"
+            ><span aria-hidden="true">›</span>About Us</a
+          >
+          <a href="/contact" class="pages-link"
+            ><span aria-hidden="true">›</span>Contact</a
+          >
+          <a href="/privacy" class="pages-link"
+            ><span aria-hidden="true">›</span>Privacy Policy</a
+          >
+          <a href="/terms" class="pages-link"
+            ><span aria-hidden="true">›</span>Terms & Conditions</a
+          >
+        </div>
+        <!-- Contacr Coloumn -->
+        <div class="footer-coloumn" aria-label="Contact Information">
+          <p class="footer-coloumn-heading">Contact</p>
+          <div class="contact-card">
+            <div class="contact-logo" aria-hidden="true">📍</div>
+            <address class="contact-address">
+              <b>Location</b>Multan, Punjab, Pakistan
+            </address>
+          </div>
+          <div class="contact-card">
+            <div class="contact-logo" aria-hidden="true">📧</div>
+            <address class="contact-address">
+              <b>Email</b
+              ><a href="mailto:zaynkhan6970@gmail.com" class="contact-link"
+                >zaynkhan6970@gmail.com</a
+              >
+            </address>
+          </div>
+          <div class="contact-card">
+            <div class="contact-logo" aria-hidden="true">📞</div>
+            <address class="contact-address">
+              <b>Phone</b
+              ><a href="tel:+923040372366" class="contact-link"
+                >+92304-0372366</a
+              >
+            </address>
+          </div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <!-- copyright botom-->
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © 2026 <span>Multan Xplore By Zees.</span> All rights reserved.
+        </p>
+        <div class="bottom-footer-links" aria-label="legal links">
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/sitemap">Sitemap</a>
+          <a href="/cookies">Cookies</a>
+        </div>
+        <p class="bottom-tag-line">Made with <span>♥</span> for Multan</p>
+      </div>
+    </footer>
+    <!-- 12 Back to top arrow -->
+    <button
+      class="back-to-top"
+      id="backtotop"
+      aria-label="Back to top of page"
+      title="Back to top"
+    >
+      ↑
+    </button>
+    <script src="JS/index.js"></script>
+  </body>
+</html>
